@@ -24,34 +24,19 @@ git clone <your-repo-url>
 cd "Route Optimizer Complete project"
 ```
 
-### Step 2 — Setup (run once)
+### Step 2 — Run the App
 
 **Windows (Command Prompt or PowerShell):**
 ```bat
-setup.bat
+run.bat
 ```
 
 **macOS / Linux / Git Bash:**
 ```bash
-bash setup.sh
+bash run.sh
 ```
 
-This will:
-- Install all backend + frontend dependencies
-- Generate the Prisma client
-- Run database migrations against the cloud database
-
-### Step 3 — Start the app
-
-**Windows:**
-```bat
-start.bat
-```
-
-**macOS / Linux / Git Bash:**
-```bash
-bash start.sh
-```
+> **Note:** The script will automatically detect if it's the first time you're running the project. If so, it will silently install all dependencies, copy the required cloud environment variables, and run the database modifications before starting the app.
 
 Then open **http://localhost:5173** in your browser. 🎉
 
