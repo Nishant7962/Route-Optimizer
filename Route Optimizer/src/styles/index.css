@@ -1,0 +1,119 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* ── RouteOptimizer global styles ── */
+* { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+
+/* ── Keyframe animations ── */
+@keyframes dashMove {
+  to { stroke-dashoffset: -28; }
+}
+@keyframes pulseRing {
+  0%   { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes flashBorder {
+  0%, 100% { box-shadow: none; border-color: rgba(255,255,255,0.07); }
+  20%, 60%  { box-shadow: 0 0 0 1px #00D4AA, 0 0 14px rgba(0,212,170,0.22); border-color: rgba(0,212,170,0.35); }
+}
+@keyframes truckFloat {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(-3px); }
+}
+@keyframes spinnerSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: var(--target-width); }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+@keyframes depotPulse {
+  0%   { r: 10; opacity: 0.7; }
+  100% { r: 26; opacity: 0; }
+}
+
+/* ── Shimmer skeleton loading ── */
+.shimmer-card {
+  background: linear-gradient(90deg, #1A1D27 25%, #222536 50%, #1A1D27 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* ── Custom dark scrollbar ── */
+.ro-scroll::-webkit-scrollbar            { width: 4px; height: 4px; }
+.ro-scroll::-webkit-scrollbar-track     { background: transparent; }
+.ro-scroll::-webkit-scrollbar-thumb     { background: rgba(255,255,255,0.10); border-radius: 2px; transition: background 0.2s; }
+.ro-scroll::-webkit-scrollbar-thumb:hover { background: #00D4AA; }
+
+/* ── Route polyline dash animations (each truck at slightly different speed) ── */
+.dash-animate-amber {
+  stroke-dasharray: 8 5;
+  animation: dashMove 0.7s linear infinite;
+}
+.dash-animate-blue {
+  stroke-dasharray: 8 5;
+  animation: dashMove 0.9s linear infinite;
+}
+.dash-animate-coral {
+  stroke-dasharray: 8 5;
+  animation: dashMove 1.1s linear infinite;
+}
+
+/* ── Optimize button spinner ── */
+.ro-spinner {
+  border: 2px solid rgba(15,17,23,0.25);
+  border-top-color: #0F1117;
+  border-radius: 50%;
+  animation: spinnerSpin 0.7s linear infinite;
+}
+
+/* ── Map / SVG element animations ── */
+.depot-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 1.8s ease-out infinite;
+}
+.truck-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: truckFloat 2s ease-in-out infinite;
+}
+
+/* ── Flash border (stat card updated state) — plays twice ── */
+.flash-card {
+  animation: flashBorder 1.8s ease-in-out 0.6s 2;
+}
+
+/* ── Hide number input spinner arrows (all browsers) ── */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ── Placeholder text color ── */
+input::placeholder {
+  color: #4B5563;
+}
+
+/* ── Focus ring removal for custom-styled inputs ── */
+input:focus {
+  outline: none;
+}

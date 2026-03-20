@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            String   @id @default(uuid())
+  name          String?
+  depotLat      Float
+  depotLng      Float
+  depotAddress  String
+  truckCount    Int      @default(3)
+  status        SessionStatus @default(DRAFT)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  stops         DeliveryStop[]
+  trucks        Truck[]
+  optimizations OptimizationResult[]
+  routes        Route[]
+}
+
+enum SessionStatus {
+  DRAFT
+  OPTIMIZING
+  OPTIMIZED
+}
+
+model DeliveryStop {
+  id            String   @id @default(uuid())
+  sessionId     String
+  session       Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  address       String
+  lat           Float
+  lng           Float
+  truckId       Int?
+  sequenceOrder Int      @default(0)
+  status        StopStatus @default(PENDING)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+enum StopStatus {
+  PENDING
+  COMPLETED
+  SKIPPED
+}
+
+model Truck {
+  id          Int
+  sessionId   String
+  session     Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  label       String
+  colorHex    String
+  capacity    Int?
+  currentLat  Float?
+  currentLng  Float?
+  status      TruckStatus @default(IDLE)
+  @@id([id, sessionId])
+}
+
+enum TruckStatus {
+  IDLE
+  EN_ROUTE
+  COMPLETED
+}
+
+model Route {
+  id                       String   @id @default(uuid())
+  sessionId                String
+  session                  Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  truckId                  Int
+  stopSequence             Json
+  totalDistanceKm          Float
+  estimatedDurationMinutes Int
+  polylineCoords           Json
+  createdAt                DateTime @default(now())
+}
+
+model OptimizationResult {
+  id              String   @id @default(uuid())
+  sessionId       String
+  session         Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  jobId           String   @unique
+  status          OptimizationStatus @default(PENDING)
+  progressPercent Int      @default(0)
+  analytics       Json?
+  errorMessage    String?
+  createdAt       DateTime @default(now())
+  completedAt     DateTime?
+}
+
+enum OptimizationStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}

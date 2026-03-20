@@ -1,0 +1,36 @@
+{
+  "name": "route-optimizer-backend",
+  "version": "1.0.0",
+  "description": "Multi-truck delivery route optimizer backend API",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "migrate": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
+    "generate": "prisma generate",
+    "studio": "prisma studio",
+    "worker": "node src/workers/optimizationWorker.js",
+    "seed": "node src/seed.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "prisma": "^5.22.0",
+    "@prisma/client": "^5.22.0",
+    "ioredis": "^5.3.2",
+    "bullmq": "^5.13.2",
+    "socket.io": "^4.7.5",
+    "jsonwebtoken": "^9.0.2",
+    "axios": "^1.7.7",
+    "pdfkit": "^0.15.0",
+    "zod": "^3.23.8",
+    "dotenv": "^16.4.5",
+    "cors": "^2.8.5",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}
