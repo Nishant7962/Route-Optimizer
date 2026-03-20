@@ -26,12 +26,12 @@ if %ERRORLEVEL% neq 0 (
 
 :: ── Check if First-Time Setup is Needed ───────────────────────
 if not exist "route-optimizer-backend\node_modules" (
-    echo  [!] First time running: Performing automatic setup...
+    echo  [*] First time running: Performing automatic setup...
     echo.
     echo  [1/4] Installing backend dependencies...
     cd route-optimizer-backend
     call npm install --silent
-    if %ERRORLEVEL% neq 0 (
+    if errorlevel 1 (
         echo  ERROR: Backend npm install failed.
         pause
         exit /b 1
@@ -43,10 +43,10 @@ if not exist "route-optimizer-backend\node_modules" (
     )
 
     echo.
-    echo  [2/4] Setting up database (Prisma + Neon cloud DB)...
+    echo  [2/4] Setting up database - Prisma + Neon cloud DB...
     call npx prisma generate
     call npx prisma migrate deploy
-    if %ERRORLEVEL% neq 0 (
+    if errorlevel 1 (
         call npx prisma migrate dev --name init --skip-seed
     )
     cd ..
@@ -58,7 +58,7 @@ if not exist "route-optimizer-backend\node_modules" (
     cd ..
     
     echo.
-    echo  [4/4] Setup Complete! Starting application...
+    echo  [4/4] Setup Complete. Starting application...
     echo.
     timeout /t 2 /nobreak >nul
 ) else (
@@ -84,14 +84,14 @@ timeout /t 4 /nobreak >nul
 :: ── Open Browser ───────────────────────────────────────────────
 echo.
 echo  ============================================================
-echo   RouteOptimizer is running!
+echo   RouteOptimizer is running.
 echo  ============================================================
 echo.
 echo    Frontend:   http://localhost:5173
 echo    Backend:    http://localhost:8000/v1
 echo.
 echo  Three terminal windows have been opened for the services.
-echo  Do not close them until you want to stop the application!
+echo  Do not close them until you want to stop the application.
 echo.
 echo  Opening browser...
 start http://localhost:5173
