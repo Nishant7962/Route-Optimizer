@@ -102,6 +102,12 @@ info "Running npm install in route-optimizer-backend/ ..."
 npm install --silent 2>&1 | tail -3
 success "Backend node_modules installed"
 
+if [ ! -f ".env" ] && [ -f ".env.example" ]; then
+  info "Copying .env.example to .env..."
+  cp .env.example .env
+  success "Created .env file"
+fi
+
 # ── Step 3: Prisma Setup ──────────────────────────────────────
 step 3 "Setting up database (Prisma + Neon cloud DB)"
 

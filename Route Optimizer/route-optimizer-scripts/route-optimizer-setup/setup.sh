@@ -97,6 +97,12 @@ cd "$BACKEND_DIR"
 npm install --silent
 success "Backend dependencies installed"
 
+if [ ! -f ".env" ] && [ -f ".env.example" ]; then
+  info "Copying .env.example to .env..."
+  cp .env.example .env
+  success "Created .env file"
+fi
+
 # ── Step 4: Prisma Setup ──────────────────────────────────────
 step "Setting up database (Prisma + Neon)"
 info "Generating Prisma client..."

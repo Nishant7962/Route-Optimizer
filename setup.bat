@@ -60,6 +60,11 @@ if %ERRORLEVEL% neq 0 (
 )
 echo   [OK] Backend dependencies installed
 
+if not exist ".env" (
+    echo   Copying .env.example to .env...
+    copy .env.example .env >nul
+)
+
 :: ── Step 3: Prisma Setup ────────────────────────────────────────
 echo.
 echo [3/4] Setting up database (Prisma + Neon cloud DB)...
