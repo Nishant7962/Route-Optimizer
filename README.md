@@ -4,6 +4,8 @@
 > This project uses **Neon** (cloud PostgreSQL) and **Upstash** (cloud Redis) — just clone and run.
 
 ---
+## Screenshot
+<img width="1919" height="912" alt="image" src="https://github.com/user-attachments/assets/d8c3291c-4e01-4d21-941b-91f6ba2dc306" />
 
 ## ✅ Prerequisites
 
